@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Just One Question 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at top,#ffd6e8,#ff9fc9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#7a0026;
+}
+
+.container{
+  max-width:900px;
+  padding:20px;
+}
+
+h1{
+  font-size:clamp(4rem,10vw,6.5rem);
+  font-weight:900;
+  margin:10px 0;
+  text-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+#subText{
+  font-size:clamp(2rem,5vw,3rem);
+  margin:20px 0;
+  min-height:80px;
+}
+
+button{
+  padding:20px 50px;
+  font-size:2rem;
+  border:none;
+  border-radius:60px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yesBtn{
+  background:#ff3366;
+  color:white;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+#yesBtn:hover{
+  transform:scale(1.1);
+}
+
+#noBtn{
+  position:absolute;
+  background:#fff;
+  color:#ff3366;
+  border:3px solid #ff3366;
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  font-size:2rem;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+.explosion{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#ff2f6d;
+  color:white;
+  font-size:clamp(4rem,10vw,7rem);
+  font-weight:900;
+  animation:boom 1.2s ease forwards;
+}
+
+@keyframes boom{
+  from{transform:scale(.3);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="title">Will you be my Valentine? 💖</h1>
+  <div id="subText">Say YES already 🥺</div>
+
+  <button id="yesBtn">YES 💕</button>
+  <button id="noBtn">NO</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<audio id="bgMusic" src="bg.mp3" loop></audio>
+<audio id="jannuMusic" src="jannu.mp3"></audio>
+
+<script>
+const bgMusic=document.getElementById("bgMusic");
+const jannuMusic=document.getElementById("jannuMusic");
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const subText=document.getElementById("subText");
+const title=document.getElementById("title");
+
+let audioStarted=false;
+function unlockAudio(){
+  if(!audioStarted){
+    bgMusic.volume=0.4;
+    bgMusic.play().catch(()=>{});
+    audioStarted=true;
+  }
+}
+document.body.addEventListener("click",unlockAudio,{once:true});
+document.body.addEventListener("touchstart",unlockAudio,{once:true});
+
+const noTexts=[
+  "Nice try 😏",
+  "Still NO? 😭",
+  "You're testing my patience 😤",
+  "Come onnn 🥹",
+  "My heart says YES 💔",
+  "You know you want to 😌",
+  "Stop playing 😜",
+  "Just tap YES 💕",
+  "Why so cute and cruel 😭",
+  "Last chance 😳"
+];
+
+let noIndex=0;
+let stage=1;
+
+noBtn.onclick=()=>{
+  unlockAudio();
+  subText.textContent=noTexts[noIndex % noTexts.length];
+  noIndex++;
+
+  const x=Math.random()*(window.innerWidth-noBtn.offsetWidth-20);
+  const y=Math.random()*(window.innerHeight-noBtn.offsetHeight-150);
+
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+};
+
+yesBtn.onclick=()=>{
+  unlockAudio();
+
+  if(stage===1){
+    stage=2;
+    title.textContent="Will you stay with me forever? 💍";
+    subText.textContent="Only ONE correct answer 😉";
+    noBtn.style.display="none";
+  }else{
+    bgMusic.pause();
+    jannuMusic.volume=1;
+    jannuMusic.play().catch(()=>{});
+    loveExplosion();
+  }
+};
+
+function loveExplosion(){
+  const boom=document.createElement("div");
+  boom.className="explosion";
+  boom.innerHTML="I LOVE YOU 💖💥";
+  document.body.appendChild(boom);
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*30+20)+"px";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
